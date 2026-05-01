@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playlist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Comic+Neue:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- MAIN CONTAINER -->
+  <div class="container">
+    <!-- LEFT SIDE -->
+    <div class="left-side">
+      <h1>Playlist</h1>
+      <p>JAWA</p>
+    </div>
+    <!-- RIGHT SIDE -->
+    <div class="right-side">
+      <!-- Hidden radios -->
+      <input type="radio" name="slider" id="item-1" checked />
+      <input type="radio" name="slider" id="item-2" />
+      <input type="radio" name="slider" id="item-3" />
+      <input type="radio" name="slider" id="item-4" />
+      <input type="radio" name="slider" id="item-5" />
+
+      <!-- CARDS -->
+      <div class="cards">
+        <!-- Song 1: Seasons -->
+        <label class="card" for="item-1" id="song-1">
+          <img src="wavetoearth.jpg" alt="Seasons" />
+        </label>
+        <!-- Song 2: Show Me How -->
+        <label class="card" for="item-2" id="song-2">
+          <img src="Emma.jpg" alt="Show Me How" />
+        </label>
+        <!-- Song 3: Coffee -->
+        <label class="card" for="item-3" id="song-3">
+          <img src="bea.jpg" alt="Coffee" />
+        </label>
+        <!-- Song 4: Remember Summer Days -->
+        <label class="card" for="item-4" id="song-4">
+          <img src="anri.jpg" alt="Remember Summer Days" />
+        </label>
+        <!-- Song 5: About You -->
+        <label class="card" for="item-5" id="song-5">
+          <img src="1975.jpg" alt="About You" />
+        </label>
+      </div>
+
+      <!-- PLAYER -->
+      <div class="player">
+        <!-- SONG INFO 1: Seasons -->
+        <div class="song-info active" id="song-info-1">
+          <div class="title">Seasons</div>
+          <div class="song-details">
+            <span class="artist">Wave to Earth</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress"></div>
+          </div>
+          <div class="time-indicator">
+            <span class="elapsed"></span>
+            <span class="remaining"></span>
+          </div>
+        </div>
+        <!-- SONG INFO 2: Show Me How -->
+        <div class="song-info" id="song-info-2">
+          <div class="title">Show Me How</div>
+          <div class="song-details">
+            <span class="artist">Men I Trust</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress"></div>
+          </div>
+          <div class="time-indicator">
+            <span class="elapsed"></span>
+            <span class="remaining"></span>
+          </div>
+        </div>
+        <!-- SONG INFO 3: Coffee -->
+        <div class="song-info" id="song-info-3">
+          <div class="title">Coffee</div>
+          <div class="song-details">
+            <span class="artist">Beabadoobee</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress"></div>
+          </div>
+          <div class="time-indicator">
+            <span class="elapsed"></span>
+            <span class="remaining"></span>
+          </div>
+        </div>
+        <!-- SONG INFO 4: Remember Summer Days -->
+        <div class="song-info" id="song-info-4">
+          <div class="title">Remember Summer Days</div>
+          <div class="song-details">
+            <span class="artist">Anri</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress"></div>
+          </div>
+          <div class="time-indicator">
+            <span class="elapsed"></span>
+            <span class="remaining"></span>
+          </div>
+        </div>
+        <!-- SONG INFO 5: About You -->
+        <div class="song-info" id="song-info-5">
+          <div class="title">About You</div>
+          <div class="song-details">
+            <span class="artist">The 1975</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress"></div>
+          </div>
+          <div class="time-indicator">
+            <span class="elapsed"></span>
+            <span class="remaining"></span>
+          </div>
+        </div>
+
+        <!-- PLAYER CONTROLS -->
+        <div class="controls">
+          <button id="prev"><i class="fa-solid fa-backward-step"></i></button>
+          <button id="pause"><i class="fa-solid fa-pause"></i></button>
+          <button id="next"><i class="fa-solid fa-forward-step"></i></button>
+        </div>
+        <!-- EXTRA CONTROLS -->
+        <div class="extra-controls">
+          <div class="volume-container">
+            <button id="volume-btn" class="volume-btn"><i class="fa-solid fa-volume-high"></i></button>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="1" class="volume-slider">
+          </div>
+          <button id="favorite" class="favorite-btn"><i class="fa-regular fa-heart"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL (Using the provided pop-up content) -->
+  <div class="modal-overlay" id="notificationModal">
+    <div class="modal-content" id="modalContent">
+      <h2>Someone sent you a playlist</h2>
+      <p>Hey, it’s for you. I hope you listen to it.</p>
+      <button class="modal-close" onclick="closeModal()">Open Playlist</button>
+    </div>
+  </div>
+
+  <!-- Link to external JS -->
+  <script src="script.js"></script>
+</body>
+
+</html>
