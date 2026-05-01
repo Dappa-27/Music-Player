@@ -248,7 +248,7 @@ input[type="radio"] {
 .volume-container {
   display: flex;
   align-items: center;
-  gap: 8px;
+  padding-right: 10px; /* Add some safe hover area */
 }
 
 .volume-btn {
@@ -258,6 +258,7 @@ input[type="radio"] {
   cursor: pointer;
   color: inherit;
   transition: transform 0.2s ease;
+  padding: 5px; /* Make the button hover area slightly larger */
 }
 
 .volume-btn:hover {
@@ -265,17 +266,21 @@ input[type="radio"] {
 }
 
 .volume-slider {
-  width: 0;
+  max-width: 0;
+  margin-left: 0;
   opacity: 0;
   cursor: pointer;
   accent-color: #000;
-  transition: width 0.3s ease, opacity 0.3s ease;
+  transition: max-width 0.3s ease, opacity 0.3s ease, margin-left 0.3s ease;
+  pointer-events: none; /* Prevent accidental hover triggers when hidden */
 }
 
 .volume-container:hover .volume-slider,
 .volume-slider:focus {
-  width: 70px;
+  max-width: 70px;
+  margin-left: 8px;
   opacity: 1;
+  pointer-events: auto;
 }
 
 .favorite-btn {
